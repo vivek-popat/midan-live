@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #F5F2EC;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #ECE8DF;
+  --bg-hover: #E5E0D5;
+  --border-subtle: rgba(18, 28, 24, 0.11);
+  --border-strong: rgba(18, 28, 24, 0.2);
+  --text-primary: #101A16;
+  --text-secondary: #3E4F48;
+  --text-muted: #5C6E66;
+  --accent: #D98A00;
+  --accent-bright: #F5A623;
+  --accent-soft: rgba(245, 166, 35, 0.14);
+  --accent-text: #0C1210;
+  --country-accent: #D98A00;
+  --country-secondary: #15803D;
+  --live: #DC2626;
+  --live-soft: rgba(220, 38, 38, 0.12);
+  --win: #15803D;
+  --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.dark {
+  --bg-canvas: #0C1210;
+  --bg-surface: #131B18;
+  --bg-elevated: #1A2420;
+  --bg-hover: #222F2A;
+  --border-subtle: rgba(235, 245, 240, 0.08);
+  --border-strong: rgba(235, 245, 240, 0.16);
+  --text-primary: #F2F5F3;
+  --text-secondary: #B4C2BC;
+  --text-muted: #82948D;
+  --accent: #F5A623;
+  --accent-bright: #FFB940;
+  --accent-soft: rgba(245, 166, 35, 0.15);
+  --accent-text: #0C1210;
+  --country-accent: #F5A623;
+  --country-secondary: #10B981;
+  --live: #EF4444;
+  --live-soft: rgba(239, 68, 68, 0.16);
+  --win: #22C55E;
+}
+
+/* Country theme accent shifts */
+[data-country="IN"] {
+  --country-accent: #F97316;
+  --country-secondary: #16A34A;
+}
+.dark[data-country="IN"] {
+  --country-accent: #FB923C;
+  --country-secondary: #22C55E;
+}
+[data-country="CA"] {
+  --country-accent: #DC2626;
+  --country-secondary: #475569;
+}
+.dark[data-country="CA"] {
+  --country-accent: #F87171;
+  --country-secondary: #CBD5E1;
+}
+[data-country="US"] {
+  --country-accent: #2563EB;
+  --country-secondary: #DC2626;
+}
+.dark[data-country="US"] {
+  --country-accent: #60A5FA;
+  --country-secondary: #F87171;
+}
+[data-country="NZ"] {
+  --country-accent: #0F766E;
+  --country-secondary: #475569;
+}
+.dark[data-country="NZ"] {
+  --country-accent: #CBD5E1;
+  --country-secondary: #2DD4BF;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Subtle custom scrollbars */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Score flash animation */
+@keyframes scoreFlash {
+  0% {
+    background-color: rgba(245, 166, 35, 0.38);
+    transform: scale(1.06);
+  }
+  100% {
+    background-color: transparent;
+    transform: scale(1);
+  }
+}
+
+.animate-score-flash {
+  animation: scoreFlash 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes toastSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast {
+  animation: toastSlideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.animate-live-dot {
+  animation: livePulse 1.4s ease-in-out infinite;
+}
+
+@keyframes modalEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal {
+  animation: modalEnter 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-score-flash,
+  .animate-toast,
+  .animate-live-dot,
+  .animate-modal {
+    animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

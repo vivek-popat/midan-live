@@ -1,0 +1,6 @@
+{
+  "name": "Midan Live",
+  "description": "Every ground. Every game. Live. Four-nation sports streaming across India, Canada, USA, and New Zealand — from cricket, kabaddi, and akhada kushti to ice hockey, curling, rodeo, rugby, and ki-o-rahi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
